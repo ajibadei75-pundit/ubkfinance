@@ -33,3 +33,11 @@ Optional:  AUTH_SECRET (long random text; sessions stay valid across redeploys i
 ## 7. Languages
 - English is the default. Use the Arabic/English button in the top bar (or on the login page). The choice is remembered on that device.
 - Arabic covers navigation, the login page and main buttons. Other pages show English until they are translated; have a native speaker review the Arabic before printing school documents.
+
+## 8. Backup file names
+Backups are named: <school>_backup_<session>_<term>_<date>_<time>.json
+Example: umar_backup_2026-2027_First-Term_2026-11-30_1432.json
+Statements and class reports download as PDFs named by kind, class or term and date.
+
+## 9. Starting clean
+Do NOT delete data in the app unless you have a backup. To start a school from zero: export a backup, then Administration > Reset all data, then import the backup you want to keep.
