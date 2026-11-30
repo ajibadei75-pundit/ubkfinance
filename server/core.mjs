@@ -45,7 +45,8 @@ export async function handle({ method: m, path, search, auth, body, db }) {
         await db.set(key, { n: (fresh ? lk.n : 0) + 1, t: Date.now() });
         return R(401, { error: "Invalid credentials" });
       }
-      if (u.r !== "super" && !schools.some((s) => s.id === u.sc)) return R(403, { error: "This school is not active. Contact the platform owner." });
+      const sch = schools.find((s) => s.id === u.sc);
+      if (u.r !== "super" && (!sch || sch.active === false)) return R(403, { error: "This school is paused or not found. Contact the platform owner." });
       if (lk.n) await db.del(key);
       return R(200, { token: token(u), user: pub(u) });
     }
@@ -78,8 +79,18 @@ export async function handle({ method: m, path, search, auth, body, db }) {
       return R(200, { id, name });
     }
 
+    if (path === "/api/schools/status" && m === "POST") {
+      if (!isSuper) return R(403, { error: "Platform owner only" });
+      const sch = schools.find((s) => s.id === String(body.id || ""));
+      if (!sch) return R(404, { error: "School not found" });
+      sch.active = !!body.active;
+      await db.set("schools", schools);
+      return R(200, { id: sch.id, active: sch.active });
+    }
     if (path === "/api/state" && (m === "GET" || m === "PUT")) {
+      if (isSuper) return R(403, { error: "The platform owner cannot view or change a school's finance data" });
       if (!schools.some((s) => s.id === sc)) return R(isSuper ? 400 : 404, { error: isSuper ? "Choose a school first" : "School not found" });
+      if (!isSuper && schools.find((s) => s.id === sc)?.active === false) return R(403, { error: "This school is paused by the platform owner." });
       const K = stateKey(sc);
       if (m === "GET") return R(200, (await db.get(K)) || { v: 0, data: DEFAULT });
       if (me.r === "viewer") return R(403, { error: "Read-only" });
@@ -101,6 +112,17 @@ export async function handle({ method: m, path, search, auth, body, db }) {
       return R(200, { ok: 1 });
     }
 
+    if (path === "/api/users/reset" && m === "POST") {
+      if (!canAdmin) return R(403, { error: "Forbidden" });
+      const e = String(body.e || "").toLowerCase();
+      const u = users.find((x) => x.e === e && x.sc === sc);
+      if (!u) return R(404, { error: "Login not found in this school" });
+      if (u.e === me.e) return R(400, { error: "Use Change my password for your own login" });
+      if (String(body.p || "").length < 8) return R(400, { error: "New password must be at least 8 characters" });
+      u.salt = crypto.randomBytes(16).toString("hex"); u.h = hash(String(body.p), u.salt);
+      await db.set("users", users);
+      return R(200, { ok: 1 });
+    }
     if (path === "/api/users" && !canAdmin) return R(403, { error: "Forbidden" });
     if (path === "/api/users" && m === "GET") {
       const mine = users.filter((u) => u.sc === sc);
