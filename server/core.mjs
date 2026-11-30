@@ -18,6 +18,10 @@ export async function handle({ method: m, path, search, auth, body, db }) {
     try { const o = JSON.parse(Buffer.from(b, "base64url")); return o.x > Date.now() ? o : null; } catch { return null; }
   };
   try {
+    if (path === "/api/health") {
+      await db.get("users");
+      return R(200, { ok: true, database: "reachable" });
+    }
     let users = (await db.get("users")) || [];
     if (!users.length) {
       if (!process.env.ADMIN_PASSWORD) return R(500, { error: "No admin account exists. Contact the system administrator." });
@@ -74,6 +78,8 @@ export async function handle({ method: m, path, search, auth, body, db }) {
     }
     return R(404, { error: "Not found" });
   } catch (err) {
-    return R(500, { error: "Server storage error: " + String(err.message || err).slice(0, 120) });
+    const m = String(err.message || err);
+    if (path === "/api/health") return R(503, { ok: false, database: "unreachable" });
+    return R(503, { error: /fetch failed|timeout|aborted|ENOTFOUND|ECONNREFUSED|EAI_AGAIN/i.test(m) ? "Cannot reach the database. In Supabase, check the project is not paused (Restore project), then try again." : "Server storage error: " + m.slice(0, 120) });
   }
 }

@@ -1,8 +1,7 @@
 # UBK School Finance Portal (Supabase backend, installable PWA)
 
-Setting required in your hosting project (Vercel or Netlify):
-  UBK_DB_SECRET = <the secret given to you in chat>
-
-Folders: public/ (website + PWA files), api/ (Vercel server), netlify/functions/ (Netlify server), server/ (shared logic), supabase/ (database notes).
-PWA files: public/sw.js, public/manifest.webmanifest, public/icon-192.png, icon-512.png, icon-maskable-512.png.
-Deploy: replace the whole project folder, redeploy, then hard-refresh (Ctrl+Shift+R). Installing: Chrome/Edge show an "Install app" button; on iPhone use Share > Add to Home Screen.
+Database: Supabase project "UBK Finance" (ref llrbjakdkxeptljzoecg). Tables ubk_kv and ubk_private are already created and locked.
+Required setting in Vercel/Netlify:  UBK_DB_SECRET = <secret given in chat>
+Do not add SUPABASE_URL / SUPABASE_ANON_KEY settings: this app ignores them on purpose (it uses UBK_SUPABASE_URL / UBK_SUPABASE_ANON_KEY only if you ever need to override).
+Check the connection: open /api/health  ->  {"ok":true,"database":"reachable"}
+Sign in with the admin login given in chat, change the password, then Administration > Import backup.
