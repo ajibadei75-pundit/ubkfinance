@@ -41,3 +41,9 @@ Statements and class reports download as PDFs named by kind, class or term and d
 
 ## 9. Starting clean
 Do NOT delete data in the app unless you have a backup. To start a school from zero: export a backup, then Administration > Reset all data, then import the backup you want to keep.
+
+## 10. Payment methods and accounts
+- Cash: paid at the school office. Receipts say so; no bank account is shown.
+- Transfer, POS, cheque: the bursar chooses which school account the money went into. The receipt shows that account and the reference (pupil ID).
+- Statement: "Money received by account" shows the amount per account, so each account can be reconciled with its bank statement.
+- Older payments recorded before this feature show the primary account and are labelled as not recorded.
