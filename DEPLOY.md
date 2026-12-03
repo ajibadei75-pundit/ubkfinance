@@ -47,3 +47,25 @@ Do NOT delete data in the app unless you have a backup. To start a school from z
 - Transfer, POS, cheque: the bursar chooses which school account the money went into. The receipt shows that account and the reference (pupil ID).
 - Statement: "Money received by account" shows the amount per account, so each account can be reconciled with its bank statement.
 - Older payments recorded before this feature show the primary account and are labelled as not recorded.
+
+## 11. Classes
+- Admin can rename a class (pupils and term fees move with it), remove a class (pupils must be moved first; a password is required), and add a class.
+- Every rename or removal is written to the class log.
+
+## 12. Payments
+- Full balance and half buttons fill the amount.
+- Transfer, POS and cheque need a reference.
+- The same amount for the same pupil on the same day is refused until checked.
+- Amounts must be whole naira above zero and cannot exceed the balance.
+
+## 13. Bank matching (Receipts page)
+1. Export the bank statement as CSV (date, description, amount; a type column CR/DR is optional).
+2. Paste or choose the file and press Match statement.
+3. Only credits are used. Debits, charges and fees are skipped and labelled.
+4. Each suggestion shows its strength: strong (reference in description), likely (one payment, date within 3 days), to review (several payments with that amount), or unmatched.
+5. Tick the matches to confirm. Nothing is confirmed unless ticked. Confirmed payments are marked as banked and cannot be matched twice.
+6. Every confirmation is logged with the credit total, confirmed amount and unmatched amount.
+
+## 14. Faster recording
+- The last payment method and account are remembered on each device.
+- Enter in the amount box records the payment.
