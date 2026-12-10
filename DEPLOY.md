@@ -69,3 +69,21 @@ Do NOT delete data in the app unless you have a backup. To start a school from z
 ## 14. Faster recording
 - The last payment method and account are remembered on each device.
 - Enter in the amount box records the payment.
+
+## 15. Student report: next term
+- Each pupil's report (Students > Report) shows the balance owing from earlier terms, the fee for the next term, and the amount to pay in the next term.
+- It lists every school account to pay into, the pupil ID to use as the reference, and the cash instruction.
+- The PDF statement carries the same figures in sections 4 and 5.
+- If the next term's fee is not set, the report says so instead of showing a wrong amount.
+
+## 16. Class fees page (admin)
+- Menu: Class fees. A grid of every class against First, Second and Third Term.
+- Tools: copy First Term into empty cells, raise all filled fees by a percentage, round to ₦500.
+- Review: every change is listed with the old and new fee, the number of pupils affected, and the total effect on balances. Changed terms that already have payments are flagged.
+- Save needs the admin's password. Pupils with their own fee for a term keep it.
+- Each save is logged in the fee history.
+
+## 17. Student statements on A4 (two per page)
+- Every statement PDF (single or bulk) prints two student reports per A4 page, one above and one below a dashed cut line.
+- Each report has: term position, payments in the term (first three, then a count), closing balance, amount to pay in the next term, school accounts with the pupil ID as reference, cash instruction, verification QR and a bursar signature line.
+- Bulk download: five pupils make three pages.
